@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f4f1e9"/>
+  <circle cx="1050" cy="100" r="180" fill="#d7ff48"/>
+  <text x="80" y="250" font-family="Arial, sans-serif" font-size="88" font-weight="700" fill="#171816">Mikkel Birk Neumann</text>
+  <text x="84" y="330" font-family="Arial, sans-serif" font-size="38" fill="#575a54">Design &amp; Innovation Engineer</text>
+  <path d="M84 398h560" stroke="#171816" stroke-width="3"/>
+  <text x="84" y="465" font-family="Arial, sans-serif" font-size="28" fill="#171816">Product development · engineering · prototyping</text>
+</svg>
