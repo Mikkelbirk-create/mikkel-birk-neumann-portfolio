@@ -40,7 +40,13 @@ export function Work() {
           {allProjects.map((project, index) => (
             <Reveal key={project.slug} delay={Math.min(index * 50, 180)}>
               <article className={`project-card project-card--${index === 0 ? "featured" : "standard"}`}>
-                <button className="project-image-button" type="button" onClick={() => setSelected(project)} aria-label={`Open ${project.title} case study`}>
+                <button
+                  className="project-image-button"
+                  type="button"
+                  data-analytics-project={project.slug}
+                  onClick={() => setSelected(project)}
+                  aria-label={`Open ${project.title} case study`}
+                >
                   <img src={project.image} alt={project.imageAlt} loading={index > 1 ? "lazy" : "eager"} />
                   <span className="project-open"><ArrowUpRight aria-hidden="true" /> View case study</span>
                 </button>
@@ -55,7 +61,12 @@ export function Work() {
                   <ul className="project-tags" aria-label="Project skills">
                     {project.technologies.slice(0, 4).map((technology) => <li key={technology}>{technology}</li>)}
                   </ul>
-                  <button className="text-link" type="button" onClick={() => setSelected(project)}>
+                  <button
+                    className="text-link"
+                    type="button"
+                    data-analytics-project={project.slug}
+                    onClick={() => setSelected(project)}
+                  >
                     Read case study <span aria-hidden="true">↗</span>
                   </button>
                 </div>

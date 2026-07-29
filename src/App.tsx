@@ -1,4 +1,5 @@
 import { About } from "./components/About";
+import { AnalyticsConsentBanner } from "./components/AnalyticsConsent";
 import { Approach } from "./components/Approach";
 import { Contact } from "./components/Contact";
 import { Experience } from "./components/Experience";
@@ -30,6 +31,7 @@ function Portfolio() {
         <Contact />
       </main>
       <Footer />
+      <AnalyticsConsentBanner />
     </>
   );
 }
