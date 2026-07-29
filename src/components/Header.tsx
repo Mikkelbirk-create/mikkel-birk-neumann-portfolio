@@ -80,7 +80,7 @@ export function Header() {
             aria-current={active === id ? "location" : undefined}
             style={{ "--i": index } as CSSProperties}
           >
-            <span className="nav-menu__number">{String(index + 1).padStart(2, "0")}</span>
+            <span className="nav-menu__number">{String(index).padStart(2, "0")}</span>
             <span className="nav-menu__text-wrap">
               <span className="nav-menu__text">
                 <span className="nav-menu__word">{label}</span>
@@ -115,7 +115,7 @@ export function Header() {
               onClick={close}
               style={{ "--i": index } as CSSProperties}
             >
-              <span className="nav-menu__number">{String(index + 1).padStart(2, "0")}</span>
+              <span className="nav-menu__number">{String(index).padStart(2, "0")}</span>
               <span className="nav-menu__text-wrap">
                 <span className="nav-menu__text">
                   <span className="nav-menu__word">{label}</span>
