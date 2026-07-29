@@ -32,7 +32,7 @@ export const site = {
   phone: "+45 26 16 90 83",
   intro:
     "I combine systems thinking, stakeholder insight and engineering methods to turn complex needs into products and systems that can be built, integrated and validated.",
-  cv: publicAsset("/documents/Mikkel-Birk-Neumann-CV.pdf"),
+  cv: publicAsset("/documents/MikkelBirkNeumannCV.pdf"),
 };
 
 export const thesisProject: Project = {
