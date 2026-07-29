@@ -32,9 +32,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Build
-        run: pnpm build
-        env:
-          VITE_DEPLOY_BASE: /mikkel-birk-neumann-portfolio/
+        run: |
+          pnpm exec tsc -b
+          pnpm exec vite build --base /mikkel-birk-neumann-portfolio/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
