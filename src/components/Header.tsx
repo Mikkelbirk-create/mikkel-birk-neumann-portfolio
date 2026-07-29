@@ -67,7 +67,7 @@ export function Header() {
 
   return (
     <header className="site-header" data-open={open}>
-      <a className="brand" href="/#home" aria-label="Mikkel Birk Neumann, home" onClick={close}>
+      <a className="brand" href="#home" aria-label="Mikkel Birk Neumann, home" onClick={close}>
         MBN<span className="brand-dot">.</span>
       </a>
       <nav className="desktop-nav nav-menu" aria-label="Primary navigation">
@@ -75,7 +75,7 @@ export function Header() {
           <a
             key={id}
             className={`nav-menu__link${active === id ? " nav-menu__link--current" : ""}`}
-            href={`/#${id}`}
+            href={`#${id}`}
             data-section={id}
             aria-current={active === id ? "location" : undefined}
             style={{ "--i": index } as CSSProperties}
@@ -109,7 +109,7 @@ export function Header() {
             <a
               key={id}
               className={`nav-menu__link${active === id ? " nav-menu__link--current" : ""}`}
-              href={`/#${id}`}
+              href={`#${id}`}
               data-section={id}
               aria-current={active === id ? "location" : undefined}
               onClick={close}
