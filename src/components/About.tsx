@@ -1,5 +1,6 @@
 import { Highlighter } from "./Highlighter";
 import { Reveal } from "./Reveal";
+import { publicAsset } from "../data/portfolio";
 
 export function About() {
   return (
@@ -42,22 +43,22 @@ export function About() {
 
           <div className="personal-lamp-gallery">
             <figure className="personal-photo personal-photo--lamp">
-              <img src="/about/lamp.webp" alt="A glowing 3D-printed lampshade casting a patterned light across a table" loading="lazy" />
+              <img src={publicAsset("/about/lamp.webp")} alt="A glowing 3D-printed lampshade casting a patterned light across a table" loading="lazy" />
               <figcaption>One lampshade. Several “final” prototypes.</figcaption>
             </figure>
             <figure className="personal-photo personal-photo--lamp-detail">
-              <img src="/about/lamp-detail.webp" alt="Macro view of the interlocking structure of the 3D-printed lampshade" loading="lazy" />
+              <img src={publicAsset("/about/lamp-detail.webp")} alt="Macro view of the interlocking structure of the 3D-printed lampshade" loading="lazy" />
               <figcaption>The detail no one asked for. I printed it anyway.</figcaption>
             </figure>
           </div>
 
           <figure className="personal-photo personal-photo--dive">
-            <img src="/about/diving.webp" alt="Mikkel scuba diving beside a large Napoleon wrasse" loading="lazy" />
+            <img src={publicAsset("/about/diving.webp")} alt="Mikkel scuba diving beside a large Napoleon wrasse" loading="lazy" />
             <figcaption>Making friends with the locals. Personal space was not discussed.</figcaption>
           </figure>
 
           <figure className="personal-photo personal-photo--camera">
-            <img src="/about/camera.webp" alt="Mikkel taking a photograph from a boat in Venice" loading="lazy" />
+            <img src={publicAsset("/about/camera.webp")} alt="Mikkel taking a photograph from a boat in Venice" loading="lazy" />
             <figcaption>Documenting Venice. Very seriously. The wine is unrelated.</figcaption>
           </figure>
         </Reveal>

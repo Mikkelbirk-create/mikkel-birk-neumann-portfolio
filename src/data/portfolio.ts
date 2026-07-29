@@ -23,6 +23,8 @@ export interface TimelineEntry {
   description: string;
 }
 
+export const publicAsset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
+
 export const site = {
   name: "Mikkel Birk Neumann",
   title: "Design & Innovation Engineer (MSc)",
@@ -30,7 +32,7 @@ export const site = {
   phone: "+45 26 16 90 83",
   intro:
     "I combine systems thinking, stakeholder insight and engineering methods to turn complex needs into products and systems that can be built, integrated and validated.",
-  cv: "/documents/Mikkel-Birk-Neumann-CV.pdf",
+  cv: publicAsset("/documents/Mikkel-Birk-Neumann-CV.pdf"),
 };
 
 export const thesisProject: Project = {
@@ -63,8 +65,8 @@ export const thesisProject: Project = {
     "3D printing",
     "Design validation",
   ],
-  image: "/thesis/page-75-1.png",
-  gallery: ["/thesis/page-75-1.png"],
+  image: publicAsset("/thesis/page-75-1.png"),
+  gallery: [publicAsset("/thesis/page-75-1.png")],
   imageAlt: "Three 3D-printed anthropometric head models prepared for repeatable physical testing",
 };
 
@@ -90,8 +92,8 @@ export const projects: Project[] = [
       "A functional XR prototype that let users practise Danish phrases through task-based interaction, demonstrating how physical action can reinforce language learning.",
     role: "XR interaction design, low-fidelity prototyping, Unity development and iterative user testing.",
     technologies: ["Unity", "C#", "XR interaction", "3D modelling", "User testing"],
-    image: "/projects/p2-1.png",
-    gallery: ["/projects/p2-1.png", "/projects/p2-2.png"],
+    image: publicAsset("/projects/p2-1.png"),
+    gallery: [publicAsset("/projects/p2-1.png"), publicAsset("/projects/p2-2.png")],
     imageAlt: "XR language-learning scene with fruit and task instructions",
   },
   {
@@ -114,8 +116,8 @@ export const projects: Project[] = [
       "A fully functional, IoT-enabled table that detected game events, responded with light and was showcased publicly.",
     role: "Arduino programming, electronics, sensor calibration, soldering and fabrication.",
     technologies: ["Arduino", "IR sensors", "LEDs", "3D printing", "Laser cutting", "Woodworking"],
-    image: "/projects/p4-2.png",
-    gallery: ["/projects/p4-2.png", "/projects/p4-4.png", "/projects/p4-1.png"],
+    image: publicAsset("/projects/p4-2.png"),
+    gallery: [publicAsset("/projects/p4-2.png"), publicAsset("/projects/p4-4.png"), publicAsset("/projects/p4-1.png")],
     imageAlt: "Interactive beer-pong table illuminated with coloured LEDs",
   },
   {
@@ -139,8 +141,8 @@ export const projects: Project[] = [
       "The field insights informed the overall design direction of the new generation and helped align practical product decisions with real user expectations.",
     role: "Fieldwork, customer engagement, requirements gathering, documentation and hardware design support.",
     technologies: ["IoT hardware", "Field research", "Requirements", "Prototyping", "Technical communication"],
-    image: "/projects/p5-1.png",
-    gallery: ["/projects/p5-1.png"],
+    image: publicAsset("/projects/p5-1.png"),
+    gallery: [publicAsset("/projects/p5-1.png")],
     imageAlt: "SoilSense data logger and two soil-moisture probes",
   },
 ];
