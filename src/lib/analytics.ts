@@ -7,7 +7,7 @@ export type AnalyticsConsent = "accepted" | "declined";
 
 declare global {
   interface Window {
-    dataLayer?: unknown[][];
+    dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
     mbnAnalyticsEnabled?: boolean;
   }
@@ -39,7 +39,11 @@ export function enableAnalytics() {
 
   window.mbnAnalyticsEnabled = true;
   window.dataLayer = window.dataLayer ?? [];
-  window.gtag = window.gtag ?? ((...args: unknown[]) => window.dataLayer?.push(args));
+  window.gtag = window.gtag ?? function gtag() {
+    // Google gtag.js expects the native arguments object in its command queue.
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer?.push(arguments);
+  };
 
   window.gtag("consent", "default", {
     analytics_storage: "granted",
@@ -51,6 +55,7 @@ export function enableAnalytics() {
   window.gtag("config", GA_MEASUREMENT_ID, {
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
+    send_page_view: false,
   });
 
   if (!document.querySelector(`script[data-google-analytics="${GA_MEASUREMENT_ID}"]`)) {
@@ -58,6 +63,24 @@ export function enableAnalytics() {
     script.async = true;
     script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
     script.dataset.googleAnalytics = GA_MEASUREMENT_ID;
+    script.addEventListener(
+      "load",
+      () => {
+        window.gtag?.("event", "page_view", {
+          page_title: document.title,
+          page_location: window.location.href,
+          page_path: `${window.location.pathname}${window.location.search}`,
+        });
+      },
+      { once: true },
+    );
+    script.addEventListener(
+      "error",
+      () => {
+        window.mbnAnalyticsEnabled = false;
+      },
+      { once: true },
+    );
     document.head.append(script);
   }
 }
@@ -88,4 +111,3 @@ export function trackEvent(name: string, parameters: Record<string, string>) {
   if (!window.mbnAnalyticsEnabled) return;
   window.gtag?.("event", name, parameters);
 }
-
