@@ -1,5 +1,4 @@
-import { Download } from "lucide-react";
-import { site, timeline } from "../data/portfolio";
+import { timeline } from "../data/portfolio";
 import { Reveal } from "./Reveal";
 
 export function Experience() {
@@ -9,9 +8,6 @@ export function Experience() {
         <Reveal className="section-intro experience-intro">
           <p className="section-index">04 / Experience</p>
           <h2 id="experience-title">A hands-on path into design engineering.</h2>
-          <a className="button button--outline" href={site.cv} download>
-            Download CV <Download size={17} aria-hidden="true" />
-          </a>
         </Reveal>
         <ol className="timeline">
           {timeline.map((entry, index) => (
@@ -31,7 +27,6 @@ export function Experience() {
             </Reveal>
           ))}
         </ol>
-        <p className="cv-fallback">Prefer the complete document? <a href={site.cv} download>Download the CV</a>.</p>
       </div>
     </section>
   );

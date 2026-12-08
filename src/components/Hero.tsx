@@ -1,5 +1,5 @@
 import { animate, stagger } from "animejs";
-import { ArrowDownRight, FileText } from "lucide-react";
+import { ArrowDownRight } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { site } from "../data/portfolio";
 import { useReducedMotion } from "../hooks/useReducedMotion";
@@ -51,9 +51,6 @@ export function Hero() {
           <div className="hero-actions" data-hero-reveal>
             <a className="button button--dark" href="#approach">
               How I work <ArrowDownRight size={18} aria-hidden="true" />
-            </a>
-            <a className="button button--text" href={site.cv} download>
-              Download CV <FileText size={17} aria-hidden="true" />
             </a>
           </div>
         </div>

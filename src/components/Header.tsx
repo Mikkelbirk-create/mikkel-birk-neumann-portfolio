@@ -1,6 +1,5 @@
-import { Download, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useEffect, useState, type CSSProperties } from "react";
-import { site } from "../data/portfolio";
 
 const links = [
   ["Home", "home"],
@@ -90,9 +89,6 @@ export function Header() {
           </a>
         ))}
       </nav>
-      <a className="nav-cv desktop-cv" href={site.cv} download>
-        CV <Download size={15} aria-hidden="true" />
-      </a>
       <button
         className="menu-button"
         type="button"
@@ -124,9 +120,6 @@ export function Header() {
               <span className="nav-menu__bg" aria-hidden="true" />
             </a>
           ))}
-          <a className="mobile-cv" href={site.cv} download onClick={close}>
-            Download CV <Download size={18} aria-hidden="true" />
-          </a>
         </nav>
       </div>
     </header>
